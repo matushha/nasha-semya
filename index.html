@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1a1210">
+<title>Наша Семья ❤️</title>
+<link rel="icon" href="photos/mom-preview.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="photos/mom-preview.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Наша Семья">
+<style>
+  :root{
+    --bg-1: #1a1210;
+    --bg-2: #2a1c17;
+    --bg-3: #3a2620;
+    --wood: #5a3a2a;
+    --wine: #6e2b2b;
+    --terra: #c97b5a;
+    --soft-gold: #e8c07d;
+    --candle: #ffd89b;
+    --cream: #f5e6d3;
+    --deep: #0f0a08;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
+  body{
+    font-family:'Georgia', 'Segoe UI', serif;
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-2) 40%, var(--bg-3));
+    color: var(--cream);
+    overflow-x:hidden;
+    transition: background 1.5s ease, color 1.5s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  body.celebrate{
+    background: linear-gradient(180deg, #1f1418, #3a1f24 45%, #4a2a1f);
+  }
+  body.celebrate header{
+    background:
+      radial-gradient(circle at 50% 30%, rgba(232,192,125,0.5), transparent 65%),
+      linear-gradient(160deg, #2a1c17, #4a2a1f);
+  }
+  body.celebrate nav{
+    background: rgba(42,28,23,0.9);
+    border-bottom:1px solid rgba(232,192,125,0.4);
+  }
+  body.celebrate .section-title{
+    color: var(--candle);
+    text-shadow:0 0 25px rgba(232,192,125,0.7);
+  }
+  #snow{position:fixed; inset:0; pointer-events:none; z-index:3; overflow:hidden;}
+  .snowflake{
+    position:absolute; top:-10px; color:#fff; opacity:0.8;
+    user-select:none; animation: snowFall linear infinite;
+    text-shadow:0 0 6px rgba(255,255,255,0.8);
+    will-change: transform;
+  }
+  @keyframes snowFall{
+    0%{transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0;}
+    10%{opacity:0.9;}
+    90%{opacity:0.9;}
+    100%{transform:translateY(110vh) translateX(40px) rotate(360deg); opacity:0;}
+  }
+  #intro{
+    position:fixed; inset:0; z-index:10000;
+    background: radial-gradient(circle at 50% 40%, #3a2620, #0f0a08 80%);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:26px; padding:20px; text-align:center;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+  }
+  #intro.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+  #intro h2{
+    font-size:clamp(1.6rem,4vw,2.6rem);
+    color:var(--soft-gold);
+    text-shadow:0 0 30px rgba(232,192,125,0.8);
+    font-style:italic;
+  }
+  .timer-ring{position:relative; width:180px; height:180px;}
+  .timer-ring svg{transform: rotate(-90deg); width:100%; height:100%;}
+  .timer-ring .track{fill:none; stroke:rgba(232,192,125,0.2); stroke-width:8;}
+  .timer-ring .progress{
+    fill:none; stroke:var(--candle); stroke-width:8; stroke-linecap:round;
+    filter: drop-shadow(0 0 12px var(--candle));
+    transition: stroke-dashoffset 1s linear;
+  }
+  .timer-number{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:3.2rem; color:var(--candle);
+    text-shadow:0 0 25px rgba(255,216,155,0.9);
+  }
+  #skipBtn{
+    padding:12px 34px; font-size:1rem;
+    background: transparent; color:var(--soft-gold);
+    border:2px solid var(--soft-gold); border-radius:50px;
+    cursor:pointer; font-family:inherit; transition: all .3s ease;
+  }
+  #skipBtn:hover{
+    background:var(--soft-gold); color:var(--deep);
+    transform: scale(1.08);
+    box-shadow:0 0 30px rgba(232,192,125,0.8);
+  }
+  .sparkles{position:fixed; inset:0; pointer-events:none; z-index:1;}
+  .sparkle{
+    position:absolute; width:6px; height:6px; border-radius:50%;
+    background: radial-gradient(circle, #fff 0%, var(--soft-gold) 60%, transparent 70%);
+    box-shadow:0 0 14px 5px rgba(232,192,125,0.75);
+    animation: floatUp linear infinite;
+    will-change: transform;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(100vh) scale(0); opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.2); opacity:0;}
+  }
+  header{
+    position:relative; min-height:100vh; min-height:100dvh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center; padding:20px; z-index:2;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(232,192,125,0.25), transparent 60%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-3));
+    transition: background 1.5s ease;
+  }
+  header h1{
+    font-size: clamp(2.2rem, 8vw, 6rem);
+    color: var(--cream);
+    text-shadow:0 0 30px rgba(232,192,125,0.7), 0 4px 10px rgba(0,0,0,0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+    letter-spacing:2px;
+  }
+  @keyframes glow{
+    from{text-shadow:0 0 20px rgba(232,192,125,0.5), 0 4px 10px rgba(0,0,0,0.5);}
+    to{text-shadow:0 0 55px rgba(232,192,125,1), 0 0 90px rgba(201,123,90,0.7);}
+  }
+  header p{
+    margin-top:20px; font-size:clamp(1rem,2.5vw,1.5rem);
+    color:var(--soft-gold); font-style:italic;
+    animation: fadeInUp 2s ease both;
+  }
+  @keyframes fadeInUp{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  nav{
+    position:sticky; top:0; z-index:100;
+    background: rgba(26,18,16,0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display:flex; justify-content:center; gap:8px;
+    padding:10px 12px; flex-wrap:wrap;
+    border-bottom:1px solid rgba(232,192,125,0.25);
+    transition: background 1.5s ease;
+  }
+  nav a{
+    text-decoration:none; color:var(--cream);
+    padding:8px 16px; border-radius:20px;
+    transition: all .35s ease; font-size:0.95rem;
+  }
+  nav a:hover, nav a:active{
+    background: var(--terra); color:#fff;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow:0 6px 18px rgba(201,123,90,0.6);
+  }
+  section{
+    max-width:1100px; margin:0 auto;
+    padding:80px 24px;
+    position:relative; z-index:2;
+  }
+  .section-title{
+    font-size:clamp(1.8rem,5vw,3.2rem);
+    text-align:center; margin-bottom:16px;
+    color:var(--soft-gold);
+    position:relative; display:inline-block; left:50%;
+    transform:translateX(-50%);
+    transition: color 1.5s ease, text-shadow 1.5s ease;
+  }
+  .section-title::after{
+    content:''; display:block; width:80px; height:3px; margin:12px auto 0;
+    background:linear-gradient(90deg, transparent, var(--terra), transparent);
+    border-radius:2px;
+  }
+  .section-sub{
+    text-align:center; color:var(--terra);
+    font-style:italic; margin-bottom:50px;
+  }
+  .reveal{
+    opacity:0; transform:translateY(60px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+  .parent-preview{
+    display:grid; grid-template-columns: 240px 1fr; gap:34px;
+    background: rgba(42,28,23,0.72); border-radius: 28px; padding: 34px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    border: 1px solid rgba(232,192,125,0.3);
+    cursor: pointer; align-items:center;
+    max-width: 780px; margin:0 auto;
+    transition: transform .45s ease, box-shadow .45s ease, border .45s ease;
+  }
+  .parent-preview:hover{
+    transform: translateY(-8px) scale(1.015);
+    box-shadow: 0 30px 70px rgba(201,123,90,0.45);
+    border-color: rgba(232,192,125,0.75);
+  }
+  .preview-photo{
+    width:100%; aspect-ratio:1; border-radius:22px;
+    background: linear-gradient(135deg, var(--wood), var(--terra));
+    display:flex; align-items:center; justify-content:center;
+    font-size:5rem; color:#fff;
+    box-shadow: inset 0 0 40px rgba(255,216,155,0.25), 0 10px 30px rgba(0,0,0,0.4);
+    overflow:hidden;
+  }
+  .preview-photo img{width:100%;height:100%;object-fit:cover; object-position:center 30%;}
+  .preview-info h3{font-size:2.2rem; color:var(--candle); margin-bottom:8px;}
+  .preview-info .role{color:var(--terra); font-style:italic; margin-bottom:18px;}
+  .preview-info .open-hint{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--soft-gold); font-size:1rem;
+    padding:10px 20px;
+    border:1px dashed rgba(232,192,125,0.55);
+    border-radius:30px; transition: all .3s ease;
+  }
+  .parent-preview:hover .open-hint{
+    background: rgba(232,192,125,0.18); border-style:solid;
+    transform: translateX(6px);
+  }
+  .detail-panel{
+    position:fixed; inset:0; z-index:9000;
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-3));
+    overflow-y:auto; padding: 40px 24px 80px;
+    opacity:0; visibility:hidden; transform: translateY(40px);
+    transition: opacity .6s ease, transform .6s ease, visibility .6s ease;
+    -webkit-overflow-scrolling: touch;
+  }
+  .detail-panel.open{opacity:1; visibility:visible; transform: translateY(0);}
+  .detail-panel-inner{max-width:1000px; margin:0 auto;}
+  .back-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:12px 26px; background: rgba(42,28,23,0.8);
+    color:var(--soft-gold); border:1px solid rgba(232,192,125,0.5);
+    border-radius:30px; cursor:pointer; font-family:inherit;
+    font-size:1rem; transition: all .3s ease; margin-bottom:34px;
+  }
+  .back-btn:hover, .back-btn:active{
+    background: var(--terra); color:#fff;
+    transform: translateX(-6px);
+    box-shadow:0 8px 25px rgba(201,123,90,0.6);
+  }
+  .detail-header{
+    display:grid; grid-template-columns: 220px 1fr; gap:34px;
+    align-items:center; margin-bottom:44px;
+  }
+  .detail-photo{
+    width:100%; aspect-ratio:1; border-radius:24px;
+    background: linear-gradient(135deg, var(--wood), var(--terra));
+    display:flex; align-items:center; justify-content:center;
+    font-size:5rem; color:#fff;
+    box-shadow: inset 0 0 40px rgba(255,216,155,0.25), 0 10px 30px rgba(0,0,0,0.4);
+    overflow:hidden;
+  }
+  .detail-photo img{width:100%;height:100%;object-fit:cover; object-position:center 30%;}
+  .detail-header h2{
+    font-size:clamp(2rem, 5vw, 3rem); color:var(--candle);
+    margin-bottom:10px; text-shadow:0 0 25px rgba(232,192,125,0.5);
+  }
+  .detail-header .role{color:var(--terra); font-style:italic; font-size:1.15rem;}
+  .detail-section{margin-bottom:44px;}
+  .detail-section h3{
+    font-size:1.5rem; color:var(--candle); margin-bottom:22px;
+    padding-bottom:10px; border-bottom:1px solid rgba(232,192,125,0.3);
+    display:flex; align-items:center; gap:12px;
+  }
+  .memory-list{list-style:none;}
+  .memory-list li{
+    padding:14px 0; border-bottom:1px dashed rgba(232,192,125,0.25);
+    display:flex; align-items:center; gap:14px; font-size:1.05rem;
+    transition: transform .3s ease, color .3s ease;
+  }
+  .memory-list li:hover{transform: translateX(10px); color:var(--candle);}
+  .memory-list li span.emoji{font-size:1.4rem;}
+  .gallery{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    padding: 20px;
+    background: rgba(42,28,23,0.35);
+    border-radius: 32px;
+    border: 1px solid rgba(232,192,125,0.18);
+  }
+  .gallery-item{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--wood), var(--terra));
+    box-shadow:
+      0 0 0 3px rgba(232,192,125,0.28),
+      0 0 0 6px rgba(26,18,16,0.9),
+      0 14px 35px rgba(0,0,0,0.55);
+    cursor: zoom-in;
+    transition: transform .45s ease, box-shadow .45s ease;
+  }
+  .gallery-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+    transition: transform .6s ease;
+  }
+  .gallery-item::before{
+    content:'';
+    position:absolute; inset:0;
+    border-radius:22px;
+    box-shadow: inset 0 0 0 1px rgba(255,216,155,0.25);
+    pointer-events:none;
+    z-index:2;
+  }
+  .gallery-item:hover{
+    transform: translateY(-8px) scale(1.03);
+    box-shadow:
+      0 0 0 3px rgba(255,216,155,0.55),
+      0 0 0 6px rgba(26,18,16,0.9),
+      0 22px 55px rgba(232,192,125,0.45);
+  }
+  .gallery-item:hover img{transform: scale(1.07);}
+  .detail-gallery{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding: 18px;
+    background: rgba(42,28,23,0.35);
+    border-radius: 28px;
+    border: 1px solid rgba(232,192,125,0.18);
+  }
+  .detail-gallery-item{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--wine), var(--soft-gold));
+    box-shadow:
+      0 0 0 3px rgba(232,192,125,0.28),
+      0 0 0 6px rgba(26,18,16,0.9),
+      0 14px 35px rgba(0,0,0,0.55);
+    cursor: zoom-in;
+    transition: transform .45s ease, box-shadow .45s ease;
+  }
+  .detail-gallery-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+    transition: transform .6s ease;
+  }
+  .detail-gallery-item::before{
+    content:'';
+    position:absolute; inset:0;
+    border-radius:20px;
+    box-shadow: inset 0 0 0 1px rgba(255,216,155,0.25);
+    pointer-events:none;
+    z-index:2;
+  }
+  .detail-gallery-item:hover{
+    transform: translateY(-6px) scale(1.03);
+    box-shadow:
+      0 0 0 3px rgba(255,216,155,0.55),
+      0 0 0 6px rgba(26,18,16,0.9),
+      0 20px 50px rgba(232,192,125,0.45);
+  }
+  .detail-gallery-item:hover img{transform: scale(1.07);}
+  .wishes{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    padding: 20px;
+    background: rgba(42,28,23,0.3);
+    border-radius: 32px;
+    border: 1px solid rgba(232,192,125,0.15);
+  }
+  .wish-card{
+    background: rgba(42,28,23,0.78);
+    border:1px solid rgba(232,192,125,0.32);
+    border-radius:22px; padding:30px 22px; text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition: transform .4s ease, box-shadow .4s ease, background 1.5s ease;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    height:100%;
+  }
+  .wish-card:hover{
+    transform: translateY(-8px) scale(1.03);
+    box-shadow:0 20px 50px rgba(232,192,125,0.4);
+  }
+  .wish-card .wish-icon{
+    font-size:2.6rem; display:block; margin-bottom:14px;
+    animation: gentleFloat 3s ease-in-out infinite;
+  }
+  @keyframes gentleFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  .wish-card h4{color:var(--candle); font-size:1.3rem; margin-bottom:10px;}
+  .wish-card p{color:var(--cream); font-size:0.98rem; line-height:1.6; opacity:0.9;}
+  .letter{
+    background: linear-gradient(135deg, rgba(110,43,43,0.5), rgba(42,28,23,0.8));
+    border:1px solid rgba(232,192,125,0.45);
+    border-radius:28px; padding:50px 40px; text-align:center;
+    position:relative; overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,0.5);
+  }
+  .letter::before{
+    content:'💌'; position:absolute; top:-10px; left:50%;
+    transform:translateX(-50%); font-size:3rem;
+    filter: drop-shadow(0 0 15px rgba(232,192,125,0.8));
+  }
+  .letter p{
+    font-size:1.15rem; line-height:1.9; color:var(--cream);
+    margin-bottom:18px; font-style:italic;
+  }
+  .letter .signature{
+    margin-top:30px; color:var(--candle); font-size:1.3rem;
+    text-shadow:0 0 20px rgba(232,192,125,0.6);
+  }
+  .letter .signature-heart{
+    display:inline-block; animation: beat 1.2s ease-in-out infinite;
+  }
+  .fireplace-section{text-align:center; padding:60px 24px 100px; position:relative; z-index:2;}
+  .fireplace-scene{
+    position:relative;
+    width:min(460px, 92vw);
+    margin:0 auto;
+    padding-top: 40px;
+  }
+  .chimney{
+    position:absolute; top:0; left:50%;
+    transform:translateX(-50%);
+    width: 42%; height: 40px;
+    background: repeating-linear-gradient(
+      90deg,
+      #6a3a24 0px, #6a3a24 18px,
+      #4a2818 18px, #4a2818 20px
+    );
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset 0 -6px 12px rgba(0,0,0,0.5);
+    z-index:1;
+  }
+  .fireplace-body{
+    position:relative; width:100%; aspect-ratio: 5 / 4;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.4)),
+      repeating-linear-gradient(
+        0deg,
+        #8a4a2e 0px, #8a4a2e 30px,
+        #6e3820 30px, #6e3820 32px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        #8a4a2e 0px, #8a4a2e 52px,
+        #6e3820 52px, #6e3820 54px
+      );
+    border-radius: 18px 18px 6px 6px;
+    box-shadow:
+      inset 0 0 60px rgba(0,0,0,0.55),
+      0 18px 40px rgba(0,0,0,0.65);
+    cursor:pointer; overflow:hidden; z-index:2;
+    border: 3px solid #4a2818;
+  }
+  .mantel{
+    position:absolute; top:-10px; left:-6%;
+    width:112%; height: 26px;
+    background: linear-gradient(180deg, #a05a38, #6e3820);
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    z-index:5;
+  }
+  .firebox{
+    position:absolute; bottom:14%; left:50%;
+    transform:translateX(-50%);
+    width:62%; height:52%;
+    background: radial-gradient(circle at 50% 100%, #2a1410 0%, #0a0503 80%);
+    border-radius: 50% 50% 10px 10px / 40% 40% 10px 10px;
+    box-shadow: inset 0 0 40px #000, inset 0 0 80px #000;
+    overflow:hidden; z-index:3;
+    border: 3px solid #2a1810;
+    transition: box-shadow 1s ease;
+  }
+  .fireplace-scene.lit .firebox{
+    box-shadow:
+      inset 0 0 60px rgba(255,140,40,0.25),
+      inset 0 0 100px rgba(255,90,20,0.15),
+      0 0 40px rgba(255,140,40,0.2);
+  }
+  .logs{
+    position:absolute; bottom:5%; left:50%;
+    transform:translateX(-50%);
+    width:76%; height: 24px;
+    background: linear-gradient(180deg, #5a3a2a, #2a1810);
+    border-radius: 10px;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.7);
+    z-index:4;
+  }
+  .logs::before, .logs::after{
+    content:''; position:absolute; top:-8px;
+    width:38%; height:22px;
+    background: linear-gradient(180deg, #6b4632, #2a1810);
+    border-radius:50%;
+  }
+  .logs::before{left:4%;}
+  .logs::after{right:4%;}
+  .fire{
+    position:absolute; bottom:12%; left:50%;
+    transform:translateX(-50%);
+    width:72%; height:70%;
+    z-index:4; pointer-events:none;
+    opacity:0; transition: opacity .8s ease;
+  }
+  .fire.lit{opacity:1;}
+  .flame{
+    position:absolute; bottom:0;
+    transform-origin: 50% 100%;
+    border-radius: 50% 50% 20% 20% / 65% 65% 35% 35%;
+    filter: blur(1px);
+    animation: flameDance 1.1s ease-in-out infinite alternate;
+  }
+  .flame.f1{
+    width: 26%; height: 88%; left: 12%;
+    background: linear-gradient(180deg, #ff5e1a 0%, #ff9a3d 45%, #ffd89b 100%);
+    box-shadow: 0 0 35px rgba(255,140,40,0.85);
+    animation-delay: 0s;
+  }
+  .flame.f2{
+    width: 30%; height: 100%; left: 35%;
+    background: linear-gradient(180deg, #ff6a1a 0%, #ffb347 50%, #fff3c4 100%);
+    box-shadow: 0 0 40px rgba(255,154,61,0.9);
+    animation-delay: .15s;
+  }
+  .flame.f3{
+    width: 26%; height: 86%; left: 62%;
+    background: linear-gradient(180deg, #ff5e1a 0%, #ff9a3d 45%, #ffd89b 100%);
+    box-shadow: 0 0 35px rgba(255,140,40,0.85);
+    animation-delay: .3s;
+  }
+  .flame.f4{
+    width: 18%; height: 64%; left: 22%;
+    background: linear-gradient(180deg, #ff8c2a 0%, #ffc76a 55%, #fff8d8 100%);
+    animation-delay: .45s; filter: blur(1.5px);
+  }
+  .flame.f5{
+    width: 20%; height: 70%; left: 46%;
+    background: linear-gradient(180deg, #ff7a1a 0%, #ffb347 50%, #fff3c4 100%);
+    animation-delay: .6s;
+  }
+  .flame.f6{
+    width: 16%; height: 58%; left: 64%;
+    background: linear-gradient(180deg, #ffcf70 0%, #fff3c4 100%);
+    animation-delay: .75s; filter: blur(1.5px);
+  }
+  .flame.core{
+    width: 22%; height: 55%; left: 39%;
+    background: radial-gradient(ellipse at 50% 80%, #fffbe8 0%, #ffe9a8 40%, #ffb347 100%);
+    box-shadow: 0 0 50px 10px rgba(255,220,150,0.9);
+    animation-delay: .1s; filter: blur(2px);
+  }
+  @keyframes flameDance{
+    0%{transform: scaleY(1) scaleX(1) rotate(-2deg);}
+    25%{transform: scaleY(1.12) scaleX(0.94) rotate(2deg);}
+    50%{transform: scaleY(0.9) scaleX(1.06) rotate(-1deg);}
+    75%{transform: scaleY(1.1) scaleX(0.96) rotate(1.5deg);}
+    100%{transform: scaleY(1) scaleX(1) rotate(0deg);}
+  }
+  .ember{
+    position:absolute; bottom:20%; left:50%;
+    width:5px; height:5px; border-radius:50%;
+    background: radial-gradient(circle, #fff3c4, #ff9a3d 65%, transparent);
+    box-shadow: 0 0 10px 3px rgba(255,154,61,0.85);
+    opacity:0;
+  }
+  .fire.lit .ember{animation: emberRise 2.2s ease-out infinite;}
+  .ember.e1{ left:20%; animation-delay: 0s; }
+  .ember.e2{ left:35%; animation-delay: .4s; }
+  .ember.e3{ left:50%; animation-delay: .8s; }
+  .ember.e4{ left:65%; animation-delay: .2s; }
+  .ember.e5{ left:78%; animation-delay: .6s; }
+  .ember.e6{ left:28%; animation-delay: 1.1s; }
+  .ember.e7{ left:58%; animation-delay: 1.4s; }
+  @keyframes emberRise{
+    0%{ transform: translateY(0) scale(0.6); opacity:0; }
+    15%{ opacity:1; }
+    70%{ opacity:0.9; }
+    100%{ transform: translateY(-85px) translateX(12px) scale(1.1); opacity:0; }
+  }
+  .fire-glow{
+    position:absolute; inset:-40px;
+    background: radial-gradient(circle at 50% 70%, rgba(255,140,40,0.45), transparent 65%);
+    opacity:0; transition: opacity 1s ease;
+    pointer-events:none; z-index:1; border-radius:50%;
+  }
+  .fireplace-scene.lit .fire-glow{opacity:1;}
+  .light-btn{
+    margin-top:32px;
+    padding:16px 44px; font-size:1.15rem;
+    background: linear-gradient(135deg, var(--wine), var(--terra));
+    color:var(--cream); border:none; border-radius:50px;
+    cursor:pointer; font-family:inherit;
+    box-shadow:0 10px 30px rgba(201,123,90,0.5);
+    transition: transform .3s ease, box-shadow .3s ease, opacity .5s ease, visibility .5s ease;
+    position:relative; z-index:10;
+  }
+  .light-btn:hover{
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:0 16px 40px rgba(255,140,40,0.8);
+  }
+  .light-btn.hidden{opacity:0; visibility:hidden; pointer-events:none;}
+  .fire-hint{
+    color:var(--soft-gold); font-style:italic;
+    margin-top:24px; font-size:1rem;
+    opacity:0; transition: opacity .6s ease;
+    position:relative; z-index:10;
+  }
+  .fire-hint.visible{opacity:0.95;}
+  .flying-wish{
+    position:fixed;
+    padding:14px 26px;
+    background: linear-gradient(135deg, rgba(110,43,43,0.96), rgba(42,28,23,0.96));
+    border:1px solid rgba(232,192,125,0.7);
+    border-radius:30px;
+    color:var(--cream); font-size:1.05rem;
+    box-shadow:0 12px 35px rgba(232,192,125,0.5), 0 0 0 1px rgba(255,216,155,0.2) inset;
+    z-index:6000; pointer-events:none; white-space:nowrap;
+    opacity:0; transform-origin:center;
+    animation: wishRise 4.5s ease-out forwards;
+  }
+  @keyframes wishRise{
+    0%{ opacity:0; transform: translate(var(--sx), var(--sy)) scale(0.3) rotate(var(--rot0, -5deg)); }
+    15%{ opacity:1; transform: translate(var(--sx), calc(var(--sy) - 60px)) scale(1) rotate(0deg); }
+    60%{ opacity:1; transform: translate(calc(var(--sx) + var(--dx)), calc(var(--sy) - 40vh)) scale(1.02) rotate(var(--rot1, 3deg)); }
+    100%{ opacity:0; transform: translate(calc(var(--sx) + var(--dx) * 2.2), calc(var(--sy) - 75vh)) scale(1.08) rotate(var(--rot2, -2deg)); }
+  }
+  .music-wrap{
+    position:fixed; bottom:24px; right:24px; z-index:200;
+    display:flex; flex-direction:column; align-items:center;
+    gap:12px;
+  }
+  .music-btn{
+    width:64px; height:64px; border-radius:50%;
+    background: radial-gradient(circle, var(--soft-gold), var(--terra));
+    border:none; cursor:pointer; font-size:1.8rem; color:var(--deep);
+    box-shadow:0 8px 25px rgba(232,192,125,0.5);
+    transition: transform .3s ease, box-shadow .3s ease;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .music-btn:hover{
+    transform: scale(1.1) rotate(8deg);
+    box-shadow:0 12px 35px rgba(232,192,125,0.8);
+  }
+  .music-btn.playing{animation: pulse 1.5s ease-in-out infinite;}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(232,192,125,0.7);}
+    50%{box-shadow:0 0 0 18px rgba(232,192,125,0);}
+  }
+  .volume-box{
+    background: rgba(42,28,23,0.92);
+    border:1px solid rgba(232,192,125,0.5);
+    border-radius:30px;
+    padding:10px 16px;
+    display:flex; align-items:center; gap:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transform: translateY(10px);
+    transition: all .35s ease;
+    pointer-events:none;
+  }
+  .music-wrap:hover .volume-box,
+  .music-wrap:focus-within .volume-box,
+  .music-wrap.open .volume-box{
+    opacity:1; visibility:visible; transform: translateY(0);
+    pointer-events:auto;
+  }
+  .volume-box span{font-size:1.1rem; color:var(--soft-gold); user-select:none;}
+  .volume-slider{
+    -webkit-appearance:none; appearance:none;
+    width: 110px; height: 6px; border-radius: 4px;
+    background: linear-gradient(90deg, var(--terra), var(--soft-gold));
+    outline:none; cursor:pointer;
+  }
+  .volume-slider::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:16px; height:16px; border-radius:50%;
+    background: var(--candle);
+    box-shadow:0 0 10px rgba(255,216,155,0.9);
+    cursor:pointer; transition: transform .2s ease;
+  }
+  .volume-slider::-webkit-slider-thumb:hover{ transform: scale(1.2); }
+  .volume-slider::-moz-range-thumb{
+    width:16px; height:16px; border-radius:50%;
+    background: var(--candle); border:none;
+    box-shadow:0 0 10px rgba(255,216,155,0.9); cursor:pointer;
+  }
+  .confetti-btn{
+    display:block; margin:40px auto 0;
+    padding:16px 44px; font-size:1.15rem;
+    background: linear-gradient(135deg, var(--wine), var(--terra));
+    color:var(--cream); border:none; border-radius:50px;
+    cursor:pointer; font-family:inherit;
+    box-shadow:0 10px 30px rgba(201,123,90,0.5);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .confetti-btn:hover{
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:0 16px 40px rgba(232,192,125,0.8);
+  }
+  .confetti{
+    position:fixed; top:-20px; z-index:9999;
+    width:10px; height:10px; opacity:0;
+    pointer-events:none;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg); opacity:1;}
+    100%{transform:translateY(100vh) rotate(720deg); opacity:0;}
+  }
+  footer{
+    text-align:center; padding:60px 20px;
+    background: linear-gradient(180deg, transparent, rgba(110,43,43,0.4));
+    color:var(--soft-gold);
+    position:relative; z-index:2;
+  }
+  footer .heart{
+    font-size:2rem; display:inline-block;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    30%{transform:scale(1.3);}
+  }
+  .lightbox{
+    position:fixed; inset:0; z-index:9500;
+    background: rgba(15,10,8,0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display:flex; align-items:center; justify-content:center;
+    padding: 24px;
+    opacity:0; visibility:hidden;
+    transition: opacity .45s ease, visibility .45s ease;
+    cursor: zoom-out;
+  }
+  .lightbox.open{opacity:1; visibility:visible;}
+  .lightbox-img-wrap{
+    position: relative;
+    width: 66vw;
+    height: 66vh;
+    max-width: 1200px;
+    max-height: 850px;
+    display:flex; align-items:center; justify-content:center;
+    transform: scale(0.85);
+    transition: transform .45s cubic-bezier(.22,.9,.3,1.2);
+    cursor: default;
+  }
+  .lightbox.open .lightbox-img-wrap{transform: scale(1);}
+  .lightbox-img-wrap img{
+    width: 100%; height: 100%;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 3px rgba(232,192,125,0.5),
+      0 0 0 7px rgba(26,18,16,0.95),
+      0 30px 80px rgba(0,0,0,0.75);
+    background: #0f0a08;
+  }
+  .lightbox-close{
+    position: fixed; top: 22px; right: 26px;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(110,43,43,0.9);
+    border: 2px solid rgba(232,192,125,0.7);
+    color: var(--candle);
+    font-size: 1.6rem; line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    transition: transform .3s ease, background .3s ease;
+    z-index:9600;
+  }
+  .lightbox-close:hover, .lightbox-close:active{
+    transform: scale(1.15) rotate(90deg);
+    background: var(--terra);
+    color:#fff;
+  }
+  @media (max-width:900px){
+    .gallery{ grid-template-columns: repeat(2, 1fr); gap:18px; }
+    .detail-gallery{ grid-template-columns: repeat(2, 1fr); gap:16px; }
+    .wishes{ grid-template-columns: repeat(2, 1fr); gap:18px; }
+    .lightbox-img-wrap{ width: 82vw; height: 66vh; }
+  }
+  @media (max-width:768px){
+    header{ min-height: 92vh; }
+    .parent-preview{grid-template-columns:1fr; text-align:center; padding:24px; gap:20px;}
+    .preview-photo{max-width:180px; margin:0 auto;}
+    .detail-header{grid-template-columns:1fr; text-align:center; gap:20px;}
+    .detail-photo{max-width:180px; margin:0 auto;}
+    section{padding:44px 14px;}
+    .section-title{font-size:clamp(1.6rem,7vw,2.2rem);}
+    .section-sub{margin-bottom:30px; font-size:0.95rem;}
+    .letter{padding:30px 18px; border-radius:22px;}
+    .letter p{font-size:1rem; line-height:1.7;}
+    .fireplace-section{padding:40px 14px 70px;}
+    .gallery{ grid-template-columns: repeat(2, 1fr); gap:14px; padding:12px; border-radius:22px; }
+    .gallery-item{
+      border-radius: 16px;
+      box-shadow:0 0 0 2px rgba(232,192,125,0.28),0 0 0 4px rgba(26,18,16,0.9),0 8px 20px rgba(0,0,0,0.5);
+    }
+    .detail-gallery{ grid-template-columns: repeat(2, 1fr); gap:12px; padding:10px; border-radius:20px; }
+    .detail-gallery-item{
+      border-radius: 14px;
+      box-shadow:0 0 0 2px rgba(232,192,125,0.28),0 0 0 4px rgba(26,18,16,0.9),0 8px 20px rgba(0,0,0,0.5);
+    }
+    .wishes{grid-template-columns:1fr; gap:16px; padding:14px; border-radius:22px;}
+    .wish-card{padding:24px 18px;}
+    nav{gap:6px; padding:8px;}
+    nav a{padding:7px 12px; font-size:0.88rem;}
+    .music-wrap{bottom:16px; right:16px;}
+    .music-btn{width:56px; height:56px; font-size:1.5rem;}
+    .volume-box{padding:8px 12px; gap:6px;}
+    .volume-slider{width: 90px;}
+    .detail-panel{padding:24px 14px 60px;}
+    .back-btn{padding:10px 20px; font-size:0.95rem; margin-bottom:24px;}
+    .confetti-btn{padding:14px 32px; font-size:1rem;}
+    .light-btn{padding:14px 34px; font-size:1rem;}
+    .memory-list li{font-size:0.98rem; padding:12px 0;}
+    .detail-section h3{font-size:1.25rem;}
+    .lightbox-img-wrap{ width: 90vw; height: 60vh; }
+    .lightbox-close{ top:14px; right:14px; width:46px; height:46px; font-size:1.4rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h2>Приготовься… ✨</h2>
+  <div class="timer-ring">
+    <svg viewBox="0 0 180 180">
+      <circle class="track" cx="90" cy="90" r="80"/>
+      <circle class="progress" id="progress" cx="90" cy="90" r="80"/>
+    </svg>
+    <div class="timer-number" id="timerNum">8</div>
+  </div>
+  <button id="skipBtn">Пропустить →</button>
+</div>
+
+<div id="snow"></div>
+<div class="sparkles" id="sparkles"></div>
+
+<header>
+  <h1>Наша Семья ❤️</h1>
+  <p>— место, где живут воспоминания —</p>
+</header>
+
+<nav>
+  <a href="#about">О нас</a>
+  <a href="#mom">Мама</a>
+  <a href="#dad">Папа</a>
+  <a href="#gallery">Фото</a>
+  <a href="#memories">Воспоминания</a>
+  <a href="#wishes">Пожелания</a>
+  <a href="#letter">Послание</a>
+  <a href="#fireplace">Камин</a>
+</nav>
+
+<section id="about" class="reveal">
+  <h2 class="section-title">О нашей семье</h2>
+  <p class="section-sub">Тёплые слова, которые хочется сохранить навсегда</p>
+  <div class="letter" style="padding:40px 30px;">
+    <p style="margin:0;">
+      Здесь собраны самые дорогие сердцу моменты — наши улыбки, праздники,
+      уютные вечера и путешествия. Этот сайт — как семейный альбом,
+      который всегда под рукой. 🌿
+    </p>
+  </div>
+</section>
+
+<section id="mom" class="reveal">
+  <h2 class="section-title">Мама 💐</h2>
+  <p class="section-sub">Нажми на карточку, чтобы открыть</p>
+  <div class="parent-preview" data-target="momPanel">
+    <div class="preview-photo"><img src="photos/mom-preview.jpg" alt="Мама" loading="lazy"></div>
+    <div class="preview-info">
+      <h3>Катерина</h3>
+      <div class="role">Хранительница тепла и уюта</div>
+      <div class="open-hint">Открыть воспоминания <span>→</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="dad" class="reveal">
+  <h2 class="section-title">Папа 🏀</h2>
+  <p class="section-sub">Нажми на карточку, чтобы открыть</p>
+  <div class="parent-preview" data-target="dadPanel">
+    <div class="preview-photo"><img src="photos/dad-preview.jpg" alt="Папа" loading="lazy"></div>
+    <div class="preview-info">
+      <h3>Евгений</h3>
+      <div class="role">Опора и защита семьи</div>
+      <div class="open-hint">Открыть воспоминания <span>→</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="reveal">
+  <h2 class="section-title">Фотографии 📷</h2>
+  <p class="section-sub">Моменты, которые мы бережно храним</p>
+  <div class="gallery">
+    <div class="gallery-item"><img src="photos/gallery-1.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-2.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-3.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-4.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-5.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-6.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-7.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-8.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-9.jpg" alt="Фото" loading="lazy"></div>
+    <div class="gallery-item"><img src="photos/gallery-10.jpg" alt="Фото" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="memories" class="reveal">
+  <h2 class="section-title">Воспоминания ✨</h2>
+  <p class="section-sub">Истории, которые греют душу</p>
+  <div class="letter" style="padding:36px 30px; text-align:left;">
+    <ul class="memory-list">
+      <li><span class="emoji">🎄</span> Новый год, когда вся семья собирается за одним столом</li>
+      <li><span class="emoji">🏖️</span> Летние каникулы на море</li>
+      <li><span class="emoji">🎂</span> Все дни рождения вместе</li>
+      <li><span class="emoji">🍿</span> Вечерние просмотры фильмов под пледом</li>
+      <li><span class="emoji">❄️</span> Зимние прогулки с семьей</li>
+      <li><span class="emoji">📸</span> Смешные фото, которые пересматриваем до слёз</li>
+    </ul>
+  </div>
+</section>
+
+<section id="wishes" class="reveal">
+  <h2 class="section-title">Пожелания 🌟</h2>
+  <p class="section-sub">Тёплые слова для самых родных</p>
+  <div class="wishes">
+    <div class="wish-card">
+      <span class="wish-icon">🌿</span>
+      <h4>Здоровья</h4>
+      <p>Пусть каждый день приносит силы и бодрость, а тело всегда остаётся крепким.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">☀️</span>
+      <h4>Тепла и света</h4>
+      <p>Пусть в доме всегда будет солнце, уют и радостные улыбки близких.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">❤️</span>
+      <h4>Любви</h4>
+      <p>Пусть любовь окружает вас каждый день и согревает даже в самые холодные вечера.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🌈</span>
+      <h4>Счастья</h4>
+      <p>Пусть жизнь будет яркой, как радуга, и полной приятных сюрпризов.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🕊️</span>
+      <h4>Мира и спокойствия</h4>
+      <p>Пусть в сердце всегда будет тихо, а в семье — согласие и взаимопонимание.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">✨</span>
+      <h4>Мечты сбываются</h4>
+      <p>Пусть всё, о чём вы мечтаете, обязательно исполнится — одно за другим.</p>
+    </div>
+  </div>
+</section>
+
+<section id="letter" class="reveal">
+  <h2 class="section-title">Послание родителям 💌</h2>
+  <p class="section-sub">От всего сердца</p>
+  <div class="letter">
+    <p>
+      Дорогие мама и папа! Спасибо вам за каждый день, за тепло ваших рук,
+      за заботу и поддержку. Вы научили меня любить, верить и не сдаваться.
+    </p>
+    <p>
+      Этот сайт — маленький подарок в знак моей безграничной любви и благодарности.
+      Пусть он напоминает вам о самых счастливых моментах нашей семьи,
+      которые мы бережно храним в сердце.
+    </p>
+    <p>
+      Спасибо за то, что вы есть. Вы — самое дорогое, что у меня есть. 🤍
+    </p>
+    <div class="signature">
+      С любовью, ваш ребёнок <span class="signature-heart">❤️</span>
+    </div>
+  </div>
+</section>
+
+<section id="fireplace" class="fireplace-section reveal">
+  <h2 class="section-title">Семейный камин 🔥</h2>
+  <p class="section-sub">Зажги огонь — и он подарит пожелания</p>
+  <div class="fireplace-scene" id="fireplaceScene">
+    <div class="chimney"></div>
+    <div class="fire-glow"></div>
+    <div class="fireplace-body" id="fireplaceBody">
+      <div class="mantel"></div>
+      <div class="firebox">
+        <div class="fire" id="fire">
+          <div class="flame f1"></div>
+          <div class="flame f2"></div>
+          <div class="flame f3"></div>
+          <div class="flame f4"></div>
+          <div class="flame f5"></div>
+          <div class="flame f6"></div>
+          <div class="flame core"></div>
+          <div class="ember e1"></div>
+          <div class="ember e2"></div>
+          <div class="ember e3"></div>
+          <div class="ember e4"></div>
+          <div class="ember e5"></div>
+          <div class="ember e6"></div>
+          <div class="ember e7"></div>
+        </div>
+        <div class="logs"></div>
+      </div>
+    </div>
+  </div>
+  <button class="light-btn" id="lightBtn">🔥 Зажечь камин</button>
+  <p class="fire-hint" id="fireHint">Теперь нажимай на камин — пожелания будут вылетать по одному: слева, справа, слева… ✨</p>
+  <button class="confetti-btn" id="confettiBtn">💥 Взорвать хлопушку!</button>
+</section>
+
+<footer>
+  <p style="font-size:1.2rem;">Сделано с любовью для нашей семьи</p>
+  <div class="heart">❤️</div>
+  <p style="margin-top:12px; opacity:0.7;">© Наша Семья</p>
+</footer>
+
+<div class="detail-panel" id="momPanel">
+  <div class="detail-panel-inner">
+    <button class="back-btn" data-close>← Назад к сайту</button>
+    <div class="detail-header">
+      <div class="detail-photo"><img src="photos/mom-preview.jpg" alt="Мама" loading="lazy"></div>
+      <div>
+        <h2>Катерина</h2>
+        <div class="role">Хранительница тепла и уюта</div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h3>✨ Воспоминания о маме</h3>
+      <ul class="memory-list">
+        <li><span class="emoji">🍲</span> Очень вкусно готовит</li>
+        <li><span class="emoji">🌸</span> Её улыбка согревает в любой день</li>
+        <li><span class="emoji">💫</span> Всегда поддержит и подскажет</li>
+        <li><span class="emoji">🎂</span> Помнит все дни рождения и праздники</li>
+        <li><span class="emoji">🤍</span> Любит нас бесконечно</li>
+        <li><span class="emoji">🌷</span> Умеет создавать уют из ничего</li>
+        <li><span class="emoji">☕</span> Знает, как важно просто поговорить</li>
+      </ul>
+    </div>
+    <div class="detail-section">
+      <h3>📷 Фото с мамой</h3>
+      <div class="detail-gallery">
+        <div class="detail-gallery-item"><img src="photos/mom-1.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-2.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-3.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-4.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-5.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-6.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-7.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-8.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-9.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-10.jpg" alt="Мама" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/mom-11.jpg" alt="Мама" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="detail-panel" id="dadPanel">
+  <div class="detail-panel-inner">
+    <button class="back-btn" data-close>← Назад к сайту</button>
+    <div class="detail-header">
+      <div class="detail-photo"><img src="photos/dad-preview.jpg" alt="Папа" loading="lazy"></div>
+      <div>
+        <h2>Евгений</h2>
+        <div class="role">Опора и защита семьи</div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h3>✨ Воспоминания о папе</h3>
+      <ul class="memory-list">
+        <li><span class="emoji">🔧</span> Починит всё что угодно</li>
+        <li><span class="emoji">🏀</span> Лучший папа баскетболист</li>
+        <li><span class="emoji">💪</span> Всегда рядом в трудную минуту</li>
+        <li><span class="emoji">😄</span> Рассказывает смешные истории</li>
+        <li><span class="emoji">🛡️</span> Защищает и заботится о нас</li>
+      </ul>
+    </div>
+    <div class="detail-section">
+      <h3>📷 Фото с папой</h3>
+      <div class="detail-gallery">
+        <div class="detail-gallery-item"><img src="photos/dad-1.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-2.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-3.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-4.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-5.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-6.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-7.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-8.jpg" alt="Папа" loading="lazy"></div>
+        <div class="detail-gallery-item"><img src="photos/dad-9.jpg" alt="Папа" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-img-wrap">
+    <img id="lightboxImg" src="" alt="Увеличенное фото">
+  </div>
+  <button class="lightbox-close" id="lightboxClose" title="Закрыть">✕</button>
+</div>
+
+<div class="music-wrap" id="musicWrap">
+  <div class="volume-box" id="volumeBox">
+    <span>🔉</span>
+    <input type="range" min="0" max="1" step="0.01" value="0.6" class="volume-slider" id="volumeSlider" aria-label="Громкость">
+  </div>
+  <button class="music-btn" id="musicBtn" title="Включить музыку">🎵</button>
+</div>
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+  const intro = document.getElementById('intro');
+  const timerNum = document.getElementById('timerNum');
+  const progress = document.getElementById('progress');
+  const skipBtn = document.getElementById('skipBtn');
+  const DURATION = 8;
+  const CIRC = 2 * Math.PI * 80;
+  progress.style.strokeDasharray = CIRC;
+  progress.style.strokeDashoffset = 0;
+  let timeLeft = DURATION;
+  let timerInterval = null;
+  let finished = false;
+
+  function finishIntro(){
+    if(finished) return;
+    finished = true;
+    clearInterval(timerInterval);
+    intro.classList.add('hidden');
+    document.body.classList.add('celebrate');
+    setTimeout(()=>{ explodeConfetti(); }, 400);
+  }
+  function tick(){
+    timeLeft--;
+    timerNum.textContent = Math.max(timeLeft, 0);
+    const offset = CIRC * (1 - timeLeft / DURATION);
+    progress.style.strokeDashoffset = offset;
+    if(timeLeft <= 0) finishIntro();
+  }
+  timerInterval = setInterval(tick, 1000);
+  timerNum.textContent = timeLeft;
+  skipBtn.addEventListener('click', finishIntro);
+
+  const snowContainer = document.getElementById('snow');
+  const snowChars = ['❄','❅','❆','•','✻','✼','❉'];
+  function createSnowflake(){
+    const f = document.createElement('div');
+    f.className = 'snowflake';
+    f.textContent = snowChars[Math.floor(Math.random()*snowChars.length)];
+    f.style.left = Math.random()*100 + 'vw';
+    const size = Math.random()*(isMobile?10:14) + 8;
+    f.style.fontSize = size + 'px';
+    f.style.animationDuration = (Math.random()*10 + 8) + 's';
+    f.style.animationDelay = Math.random()*5 + 's';
+    f.style.opacity = (Math.random()*0.5 + 0.4).toFixed(2);
+    snowContainer.appendChild(f);
+    setTimeout(()=>f.remove(), 20000);
+  }
+  setInterval(createSnowflake, isMobile ? 700 : 350);
+  for(let i=0;i<(isMobile?14:30);i++) createSnowflake();
+
+  const sparkles = document.getElementById('sparkles');
+  function createSparkle(){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.animationDuration = (Math.random()*8 + 6) + 's';
+    s.style.animationDelay = Math.random()*5 + 's';
+    const size = Math.random()*4 + 3;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    sparkles.appendChild(s);
+    setTimeout(()=>s.remove(), 15000);
+  }
+  setInterval(createSparkle, isMobile ? 900 : 500);
+  for(let i=0;i<(isMobile?5:12);i++) createSparkle();
+
+  const reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(r=>observer.observe(r));
+  } else {
+    reveals.forEach(r=>r.classList.add('visible'));
+  }
+
+  /* ===== МУЗЫКА ===== */
+  const musicWrap = document.getElementById('musicWrap');
+  const musicBtn = document.getElementById('musicBtn');
+  const bgMusic = document.getElementById('bgMusic');
+  const volumeSlider = document.getElementById('volumeSlider');
+  let playing = false;
+  bgMusic.volume = 0.6;
+
+  // Принудительно загружаем аудио
+  try { bgMusic.load(); } catch(e){}
+
+  volumeSlider.addEventListener('input', ()=>{
+    bgMusic.volume = parseFloat(volumeSlider.value);
+  });
+
+  let mobileVolumeOpen = false;
+  musicBtn.addEventListener('click', ()=>{
+    if(isMobile && !mobileVolumeOpen){
+      musicWrap.classList.add('open');
+      mobileVolumeOpen = true;
+      setTimeout(()=>{
+        musicWrap.classList.remove('open');
+        mobileVolumeOpen = false;
+      }, 3000);
+      if(!playing) startMusic();
+      return;
+    }
+    if(playing) stopMusic(); else startMusic();
+  });
+
+  function startMusic(){
+    try { bgMusic.load(); } catch(e){}
+    const p = bgMusic.play();
+    if(p && p.then){
+      p.then(()=>{
+        playing = true;
+        musicBtn.textContent = '🔊';
+        musicBtn.classList.add('playing');
+      }).catch(()=>{
+        // Повторная попытка без load
+        bgMusic.play().then(()=>{
+          playing = true;
+          musicBtn.textContent = '🔊';
+          musicBtn.classList.add('playing');
+        }).catch(()=>{
+          alert('Музыка не запустилась. Проверь, что music.mp3 лежит рядом с index.html');
+        });
+      });
+    } else {
+      playing = true;
+      musicBtn.textContent = '🔊';
+      musicBtn.classList.add('playing');
+    }
+  }
+  function stopMusic(){
+    bgMusic.pause();
+    playing = false;
+    musicBtn.textContent = '🎵';
+    musicBtn.classList.remove('playing');
+  }
+
+  const colors = ['#c97b5a','#e8c07d','#ffd89b','#6e2b2b','#ff9a8b','#ffd93d','#fff'];
+  function explodeConfetti(){
+    const count = isMobile ? 60 : 90;
+    for(let wave=0; wave<2; wave++){
+      setTimeout(()=>{
+        for(let i=0;i<count;i++){
+          const c = document.createElement('div');
+          c.className = 'confetti';
+          c.style.left = Math.random()*100 + 'vw';
+          c.style.background = colors[Math.floor(Math.random()*colors.length)];
+          c.style.width = (Math.random()*8 + 6) + 'px';
+          c.style.height = (Math.random()*12 + 6) + 'px';
+          c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+          c.style.animationDuration = (Math.random()*2 + 2) + 's';
+          c.style.animationDelay = Math.random()*0.5 + 's';
+          document.body.appendChild(c);
+          setTimeout(()=>c.remove(), 4500);
+        }
+      }, wave*300);
+    }
+  }
+  document.getElementById('confettiBtn').addEventListener('click', explodeConfetti);
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  function openLightbox(src, alt){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || 'Фото';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(()=>{ lightboxImg.src = ''; }, 500);
+  }
+  document.querySelectorAll('.gallery-item, .detail-gallery-item').forEach(item=>{
+    item.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const img = item.querySelector('img');
+      if(img) openLightbox(img.src, img.alt);
+    });
+  });
+  lightboxClose.addEventListener('click', (e)=>{ e.stopPropagation(); closeLightbox(); });
+  lightbox.addEventListener('click', (e)=>{
+    if(e.target === lightbox || e.target.classList.contains('lightbox-img-wrap')) closeLightbox();
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+
+  function openPanel(id){
+    const panel = document.getElementById(id);
+    if(!panel) return;
+    panel.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    panel.scrollTop = 0;
+  }
+  function closePanel(panel){
+    panel.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.parent-preview').forEach(preview=>{
+    preview.addEventListener('click', ()=>{
+      const target = preview.dataset.target;
+      if(target) openPanel(target);
+    });
+  });
+  document.querySelectorAll('.detail-panel').forEach(panel=>{
+    const back = panel.querySelector('.back-btn');
+    if(back) back.addEventListener('click', ()=>closePanel(panel));
+    panel.addEventListener('click', (e)=>{
+      if(e.target === panel) closePanel(panel);
+    });
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.detail-panel.open').forEach(closePanel);
+    }
+  });
+
+  const scene = document.getElementById('fireplaceScene');
+  const body = document.getElementById('fireplaceBody');
+  const fire = document.getElementById('fire');
+  const lightBtn = document.getElementById('lightBtn');
+  const fireHint = document.getElementById('fireHint');
+  let fireLit = false;
+  let wishIndex = 0;
+  let wishSide = 0;
+  const parentWishes = [
+    'Здоровья и долгих лет жизни! 🌿',
+    'Пусть каждый день будет тёплым ☀️',
+    'Любви и счастья вам ❤️',
+    'Пусть мечты сбываются ✨',
+    'Мира и спокойствия 🕊️',
+    'Улыбок и радости каждый день 😊',
+    'Пусть дом будет полной чашей 🏡',
+    'Счастья, здоровья, удачи! 🍀',
+    'Пусть глаза всегда сияют 🌟',
+    'Тепла и уюта в каждый вечер 🕯️',
+    'Пусть всё будет хорошо 💫',
+    'Спасибо, что вы есть! 🤍',
+    'Пусть годы не старят душу 🎂',
+    'Мира вашему дому 🏠',
+    'Пусть любовь согревает всегда 🔥',
+    'Счастья без границ 🌈',
+    'Здоровья крепкого, как камень 💪',
+    'Пусть сбудутся все желания 🎁',
+    'Радости и вдохновения 🌸',
+    'Будьте счастливы каждый день! ❤️'
+  ];
+  const shuffledWishes = [...parentWishes].sort(()=>Math.random()-0.5);
+
+  lightBtn.addEventListener('click', ()=>{
+    if(fireLit) return;
+    fireLit = true;
+    fire.classList.add('lit');
+    scene.classList.add('lit');
+    lightBtn.classList.add('hidden');
+    setTimeout(()=>{ fireHint.classList.add('visible'); }, 800);
+  });
+
+  body.addEventListener('click', ()=>{
+    if(!fireLit) return;
+    const wishText = shuffledWishes[wishIndex % shuffledWishes.length];
+    wishIndex++;
+    const rect = body.getBoundingClientRect();
+    const centerX = rect.left + rect.width/2;
+    const centerY = rect.top + rect.height*0.62;
+    const isLeft = (wishSide % 2 === 0);
+    wishSide++;
+    const offsetFromCenter = rect.width * 0.16;
+    const startX = isLeft ? centerX - offsetFromCenter : centerX + offsetFromCenter;
+    const startY = centerY;
+    const dxValue = isLeft ? -(80 + Math.random()*80) : (80 + Math.random()*80);
+    const el = document.createElement('div');
+    el.className = 'flying-wish';
+    el.textContent = wishText;
+    el.style.setProperty('--sx', startX + 'px');
+    el.style.setProperty('--sy', startY + 'px');
+    el.style.setProperty('--dx', dxValue + 'px');
+    el.style.setProperty('--rot0', (isLeft ? -6 : 6) + 'deg');
+    el.style.setProperty('--rot1', (isLeft ? -3 : 3) + 'deg');
+    el.style.setProperty('--rot2', (isLeft ? 2 : -2) + 'deg');
+    el.style.left = '0';
+    el.style.top = '0';
+    document.body.appendChild(el);
+    spawnEmbers(startX, startY, isMobile ? 4 : 8);
+    setTimeout(()=>el.remove(), 4800);
+  });
+
+  function spawnEmbers(x, y, count){
+    for(let i=0;i<count;i++){
+      const ember = document.createElement('div');
+      ember.style.position = 'fixed';
+      ember.style.left = x + 'px';
+      ember.style.top = y + 'px';
+      ember.style.width = '6px';
+      ember.style.height = '6px';
+      ember.style.borderRadius = '50%';
+      ember.style.background = 'radial-gradient(circle, #fff3c4, #ff9a3d 70%, transparent)';
+      ember.style.boxShadow = '0 0 12px 4px rgba(255,154,61,0.8)';
+      ember.style.pointerEvents = 'none';
+      ember.style.zIndex = '5999';
+      ember.style.transition = 'transform 1s ease-out, opacity 1s ease-out';
+      document.body.appendChild(ember);
+      const angle = Math.random()*Math.PI*2;
+      const dist = Math.random()*90 + 30;
+      requestAnimationFrame(()=>{
+        ember.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist - 40}px) scale(0.3)`;
+        ember.style.opacity = '0';
+      });
+      setTimeout(()=>ember.remove(), 1100);
+    }
+  }
+
+  /* ===== ДИАГНОСТИКА (если что-то не грузится — видно в консоли) ===== */
+  bgMusic.addEventListener('error', ()=>{
+    console.warn('❌ Не удалось загрузить music.mp3. Проверь, что файл лежит рядом с index.html и имя в нижнем регистре.');
+  });
+  document.querySelectorAll('img').forEach(img=>{
+    img.addEventListener('error', ()=>{
+      console.warn('❌ Не загрузилось фото:', img.getAttribute('src'));
+    });
+  });
+</script>
+</body>
+</html>
